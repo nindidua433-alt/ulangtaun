@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday 🌸</title>
+<style>
+  :root{
+    --blush:#ffe8ef; --petal:#ffc2d4; --rose:#ff8fb1; --hot:#e8467c; --berry:#7a1f46; --mauve:#f4c6dd; --cream:#fff6f8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--blush);color:var(--berry);font-family:"Trebuchet MS",system-ui,sans-serif}
+  .serif{font-family:Georgia,"Palatino Linotype",serif;font-style:italic}
+  #track{display:flex;height:100%;transition:transform .5s cubic-bezier(.3,.8,.3,1);touch-action:pan-y;cursor:grab;user-select:none}
+  #track.drag{transition:none;cursor:grabbing}
+  .slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 96px}
+  .slide>*{position:relative;z-index:2}
+  .blob{position:absolute;border-radius:50%;z-index:1;filter:blur(2px)}
+
+  /* 1 sampul: gradasi rose -> blush, huruf besar bertumpuk */
+  .s1{background:linear-gradient(160deg,var(--rose) 0%,var(--petal) 55%,var(--blush) 100%);color:#fff}
+  .s1 .b1{width:340px;height:340px;background:rgba(255,255,255,.28);top:-90px;right:-80px}
+  .s1 .b2{width:220px;height:220px;background:rgba(232,70,124,.35);bottom:-60px;left:-60px}
+  .kecil{font-size:1.05rem;letter-spacing:.08em;margin-bottom:6px;color:var(--berry)}
+  .s1 h1{font-size:clamp(3.4rem,15vw,7rem);line-height:.95;color:#fff;text-shadow:0 4px 0 rgba(122,31,70,.25)}
+  .s1 .nm{display:block;font-size:clamp(2rem,9vw,4rem);margin-top:10px;color:var(--berry);text-shadow:none}
+  .petunjuk{margin-top:26px;font-size:.95rem;color:var(--berry);opacity:.85}
+  .petunjuk b{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(8px)}}
+
+  /* 2 kue: gelap berry dengan cahaya */
+  .s2{background:radial-gradient(circle at 50% 40%,#b3345f 0%,var(--berry) 70%);color:var(--cream)}
+  .s2 .b1{width:380px;height:380px;background:radial-gradient(circle,rgba(255,194,212,.45),transparent 70%);top:12%;left:50%;transform:translateX(-50%)}
+  .big{font-size:7rem;cursor:pointer;display:inline-block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));transition:transform .2s}
+  .big:active{transform:scale(.9) rotate(-6deg)}
+  .s2 h2{font-size:clamp(2rem,7vw,3rem);margin:10px 0 6px}
+  .s2 p{color:var(--petal)}
+
+  /* 3 hitung mundur: kartu putih mengambang */
+  .s3{background:var(--cream)}
+  .s3 .b1{width:300px;height:300px;background:var(--mauve);top:-80px;left:-90px}
+  .s3 .b2{width:260px;height:260px;background:var(--petal);bottom:-70px;right:-70px;opacity:.7}
+  .s3 h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:20px;color:var(--hot)}
+  .count{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .count div{background:#fff;border-radius:22px;padding:16px 10px;min-width:76px;box-shadow:0 12px 28px rgba(232,70,124,.22)}
+  .count div:nth-child(even){transform:translateY(12px)}
+  .count b{display:block;font-size:2rem;color:var(--hot);font-family:Georgia,serif}
+  .count small{color:var(--berry);opacity:.7}
+
+  /* 4 doa: kartu polaroid miring */
+  .s4{background:linear-gradient(200deg,var(--mauve),var(--petal))}
+  .s4 .b1{width:240px;height:240px;background:rgba(255,255,255,.4);bottom:8%;left:-60px}
+  .polaroid{background:#fff;padding:16px 16px 28px;border-radius:6px;box-shadow:0 18px 40px rgba(122,31,70,.28);transform:rotate(-3deg);width:min(86%,340px)}
+  .polaroid .foto{height:170px;border-radius:4px;background:linear-gradient(135deg,var(--rose),var(--petal));display:flex;align-items:center;justify-content:center;font-size:4.5rem;margin-bottom:16px}
+  .polaroid h2{font-size:1.9rem;color:var(--hot);margin-bottom:8px}
+  .polaroid p{font-size:1rem;line-height:1.5;color:var(--berry)}
+
+  /* navigasi */
+  .nav{position:fixed;bottom:0;left:0;right:0;height:84px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:5;pointer-events:none}
+  .nav>*{pointer-events:auto}
+  .nav button{width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:var(--hot);font-size:1.4rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 16px rgba(122,31,70,.25)}
+  .nav button:disabled{opacity:.35;cursor:default}
+  .dots{display:flex;gap:8px;background:rgba(255,255,255,.85);padding:8px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(122,31,70,.25)}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--petal);cursor:pointer;transition:all .25s}
+  .dots i.on{background:var(--hot);width:24px;border-radius:6px}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,.big:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+  canvas{position:fixed;inset:0;pointer-events:none;z-index:4}
+  @media (prefers-reduced-motion:reduce){#track{transition:none}.petunjuk b{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div id="track">
+  <section class="slide s1">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <p class="kecil serif">hari ini milikmu</p>
+    <h1 class="serif">Happy<br>Birthday</h1>
+    <span class="nm serif h1nm" id="nama">Noverita Pascalia Rahma </span>
+    <p class="petunjuk">geser untuk lanjut <b>→</b></p>
+  </section>
+
+  <section class="slide s2">
+    <div class="blob b1"></div>
+    <div class="big" id="cake" role="button" tabindex="0" aria-label="Tiup lilin">🎂</div>
+    <h2 class="serif">Tiup lilinnya</h2>
+    <p id="hint">Ketuk kue, lalu buat satu permintaan.</p>
+  </section>
+
+  <section class="slide s3">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <h2 class="serif" id="countTitle">Menuju ulang tahun berikutnya</h2>
+    <div class="count">
+      <div><b id="d">0</b><small>hari</small></div>
+      <div><b id="h">0</b><small>jam</small></div>
+      <div><b id="m">0</b><small>menit</small></div>
+      <div><b id="s">0</b><small>detik</small></div>
+    </div>
+  </section>
+
+  <section class="slide s4">
+    <div class="blob b1"></div>
+    <div class="polaroid">
+      <div class="foto">🌷</div>
+      <h2 class="serif">Doa untukmu</h2>
+      <p>Semoga sehat selalu, rezeki lancar, dan setiap harimu diisi hal kecil yang bikin tersenyum.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Sebelumnya">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Berikutnya">›</button>
+</div>
+
+<script>
+/* ====== PENGATURAN: ubah di sini ====== */
+const NAMA = "Noverita Pascalia Rahma";
+const BULAN = 12;
+const TANGGAL = 25;
+/* ====================================== */
+document.getElementById("nama").textContent = NAMA;
+
+/* ---------- Slider ---------- */
+const track=document.getElementById("track"), N=track.children.length;
+const dots=document.getElementById("dots"), prev=document.getElementById("prev"), next=document.getElementById("next");
+let idx=0, startX=0, dx=0, dragging=false;
+for(let i=0;i<N;i++){ const d=document.createElement("i"); d.onclick=()=>go(i); dots.appendChild(d); }
+function go(i){
+  idx=Math.max(0,Math.min(N-1,i));
+  track.style.transform="translateX("+(-idx*100)+"%)";
+  [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===idx));
+  prev.disabled=idx===0; next.disabled=idx===N-1;
+}
+prev.onclick=()=>go(idx-1); next.onclick=()=>go(idx+1);
+addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(e.key==="ArrowRight") go(idx+1);
+  if(e.key==="ArrowLeft") go(idx-1);
+});
+track.addEventListener("pointerdown",e=>{
+  if(e.target.closest("input,textarea,button,#wishes")) return;
+  dragging=true; startX=e.clientX; dx=0; track.classList.add("drag");
+});
+addEventListener("pointermove",e=>{
+  if(!dragging) return;
+  dx=e.clientX-startX;
+  track.style.transform="translateX(calc("+(-idx*100)+"% + "+dx+"px))";
+});
+function endDrag(){
+  if(!dragging) return;
+  dragging=false; track.classList.remove("drag");
+  const lim=innerWidth*0.18;
+  if(dx<-lim) go(idx+1); else if(dx>lim) go(idx-1); else go(idx);
+}
+addEventListener("pointerup",endDrag); addEventListener("pointercancel",endDrag);
+go(0);
+
+/* ---------- Hitung mundur ---------- */
+const d_=document.getElementById("d"),h_=document.getElementById("h"),m_=document.getElementById("m"),s_=document.getElementById("s");
+function tick(){
+  const now=new Date();
+  if(now.getMonth()===BULAN-1 && now.getDate()===TANGGAL){
+    document.getElementById("countTitle").textContent="Hari ini harinya! 🎉";
+    d_.textContent=h_.textContent=m_.textContent=s_.textContent="0"; return;
+  }
+  let t=new Date(now.getFullYear(),BULAN-1,TANGGAL);
+  if(t<now) t=new Date(now.getFullYear()+1,BULAN-1,TANGGAL);
+  let diff=Math.floor((t-now)/1000);
+  d_.textContent=Math.floor(diff/86400); diff%=86400;
+  h_.textContent=Math.floor(diff/3600); diff%=3600;
+  m_.textContent=Math.floor(diff/60); s_.textContent=diff%60;
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- Konfeti pink ---------- */
+const cv=document.getElementById("fx"), ctx=cv.getContext("2d");
+let parts=[], running=false;
+function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+addEventListener("resize",resize); resize();
+const warna=["#ff8fb1","#e8467c","#ffc2d4","#ffffff","#f4c6dd","#7a1f46"];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function boom(){
+  if(reduce) return;
+  for(let i=0;i<170;i++) parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.3,
+    w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*4,vx:-1.5+Math.random()*3,
+    r:Math.random()*6,vr:-.2+Math.random()*.4,c:warna[Math.floor(Math.random()*warna.length)]});
+  if(!running){ running=true; loop(); }
+}
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+  parts=parts.filter(p=>p.y<cv.height+20);
+  if(parts.length) requestAnimationFrame(loop); else { running=false; ctx.clearRect(0,0,cv.width,cv.height); }
+}
+
+/* ---------- Kue ---------- */
+const cake=document.getElementById("cake"), hint=document.getElementById("hint");
+let tiup=false;
+function toggleCake(){
+  tiup=!tiup;
+  cake.textContent=tiup?"🧁":"🎂";
+  hint.textContent=tiup?"Yeay! Semoga permintaanmu terkabul ✨":"Ketuk kue, lalu buat satu permintaan.";
+  if(tiup) boom();
+}
+cake.addEventListener("click",toggleCake);
+cake.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleCake(); }});
+
+</script>
+</body>
+</html>
