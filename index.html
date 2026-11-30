@@ -17,7 +17,7 @@
   .slide>*{position:relative;z-index:2}
   .blob{position:absolute;border-radius:50%;z-index:1;filter:blur(2px)}
 
-  /* 1 sampul: gradasi rose -> blush, huruf besar bertumpuk */
+  /* 1 sampul */
   .s1{background:linear-gradient(160deg,var(--rose) 0%,var(--petal) 55%,var(--blush) 100%);color:#fff}
   .s1 .b1{width:340px;height:340px;background:rgba(255,255,255,.28);top:-90px;right:-80px}
   .s1 .b2{width:220px;height:220px;background:rgba(232,70,124,.35);bottom:-60px;left:-60px}
@@ -28,7 +28,7 @@
   .petunjuk b{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
   @keyframes nudge{50%{transform:translateX(8px)}}
 
-  /* 2 kue: gelap berry dengan cahaya */
+  /* 2 kue */
   .s2{background:radial-gradient(circle at 50% 40%,#b3345f 0%,var(--berry) 70%);color:var(--cream)}
   .s2 .b1{width:380px;height:380px;background:radial-gradient(circle,rgba(255,194,212,.45),transparent 70%);top:12%;left:50%;transform:translateX(-50%)}
   .big{font-size:7rem;cursor:pointer;display:inline-block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));transition:transform .2s}
@@ -36,18 +36,38 @@
   .s2 h2{font-size:clamp(2rem,7vw,3rem);margin:10px 0 6px}
   .s2 p{color:var(--petal)}
 
-  /* 3 hitung mundur: kartu putih mengambang */
+  /* 3 sisa waktu hari ini */
   .s3{background:var(--cream)}
   .s3 .b1{width:300px;height:300px;background:var(--mauve);top:-80px;left:-90px}
   .s3 .b2{width:260px;height:260px;background:var(--petal);bottom:-70px;right:-70px;opacity:.7}
   .s3 h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:20px;color:var(--hot)}
   .count{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-  .count div{background:#fff;border-radius:22px;padding:16px 10px;min-width:76px;box-shadow:0 12px 28px rgba(232,70,124,.22)}
+  .count div{background:#fff;border-radius:22px;padding:16px 10px;min-width:84px;box-shadow:0 12px 28px rgba(232,70,124,.22)}
   .count div:nth-child(even){transform:translateY(12px)}
-  .count b{display:block;font-size:2rem;color:var(--hot);font-family:Georgia,serif}
+  .count b{display:block;font-size:2.2rem;color:var(--hot);font-family:Georgia,serif}
   .count small{color:var(--berry);opacity:.7}
+  .catatan{margin-top:40px;max-width:300px;font-size:1.05rem;line-height:1.5;color:var(--berry);opacity:.9}
 
-  /* 4 doa: kartu polaroid miring */
+  /* kelopak jatuh (slide 3) */
+  .s3 .petals{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .petals span{position:absolute;top:-30px;width:var(--s,14px);height:var(--s,14px);
+    background:linear-gradient(135deg,var(--rose),var(--petal));
+    border-radius:150% 0 150% 0;opacity:.75;animation:jatuh linear infinite}
+  @keyframes jatuh{to{transform:translate(var(--dr,0px),110vh) rotate(360deg)}}
+
+  /* 4 FOTO (baru) */
+  .sf{background:linear-gradient(160deg,var(--blush),var(--petal))}
+  .sf .b1{width:260px;height:260px;background:rgba(255,255,255,.4);top:-60px;right:-60px}
+  .sf .b2{width:200px;height:200px;background:rgba(232,70,124,.18);bottom:6%;left:-60px}
+  .sf h2{font-size:clamp(1.8rem,6vw,2.4rem);color:var(--hot);margin-bottom:18px}
+  .stack{position:relative;width:min(72vw,270px);height:min(56vh,340px);margin:0 auto}
+  .ph{position:absolute;inset:0;background:#fff;padding:10px 10px 44px;border-radius:6px;box-shadow:0 18px 36px rgba(122,31,70,.3);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;cursor:pointer}
+  .ph .img{height:100%;border-radius:4px;background:linear-gradient(135deg,var(--rose),var(--petal)) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3.4rem;gap:8px}
+  .ph .img button{font:600 .8rem "Trebuchet MS",sans-serif;border:none;border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.9);color:var(--hot);cursor:pointer}
+  .ph .cap{position:absolute;left:0;right:0;bottom:10px;font-size:1.1rem;color:var(--hot)}
+  .tip{margin-top:18px;font-size:.85rem;opacity:.8}
+
+  /* 5 doa */
   .s4{background:linear-gradient(200deg,var(--mauve),var(--petal))}
   .s4 .b1{width:240px;height:240px;background:rgba(255,255,255,.4);bottom:8%;left:-60px}
   .polaroid{background:#fff;padding:16px 16px 28px;border-radius:6px;box-shadow:0 18px 40px rgba(122,31,70,.28);transform:rotate(-3deg);width:min(86%,340px)}
@@ -65,7 +85,7 @@
   .dots i.on{background:var(--hot);width:24px;border-radius:6px}
   button:focus-visible,input:focus-visible,textarea:focus-visible,.big:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
   canvas{position:fixed;inset:0;pointer-events:none;z-index:4}
-  @media (prefers-reduced-motion:reduce){#track{transition:none}.petunjuk b{animation:none}}
+  @media (prefers-reduced-motion:reduce){#track{transition:none}.petunjuk b{animation:none}.petals{display:none}}
 </style>
 </head>
 <body>
@@ -89,13 +109,22 @@
 
   <section class="slide s3">
     <div class="blob b1"></div><div class="blob b2"></div>
-    <h2 class="serif" id="countTitle">Menuju ulang tahun berikutnya</h2>
+    <div class="petals" id="petals"></div>
+    <h2 class="serif" id="countTitle">Sisa waktu hari ini</h2>
     <div class="count">
-      <div><b id="d">0</b><small>hari</small></div>
-      <div><b id="h">0</b><small>jam</small></div>
-      <div><b id="m">0</b><small>menit</small></div>
-      <div><b id="s">0</b><small>detik</small></div>
+      <div><b id="h">00</b><small>jam</small></div>
+      <div><b id="m">00</b><small>menit</small></div>
+      <div><b id="s">00</b><small>detik</small></div>
     </div>
+    <p class="catatan serif" id="catatan">Semoga di setiap detik yang berkurang, ada satu hal baik yang bertambah 🌸</p>
+  </section>
+
+  <!-- SLIDE FOTO (baru) -->
+  <section class="slide sf">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <h2 class="serif">Kenangan manis 📸</h2>
+    <div class="stack" id="stack"></div>
+    <p class="tip">ketuk foto untuk lihat berikutnya</p>
   </section>
 
   <section class="slide s4">
@@ -103,7 +132,8 @@
     <div class="polaroid">
       <div class="foto">🌷</div>
       <h2 class="serif">Doa untukmu</h2>
-      <p>Semoga sehat selalu, rezeki lancar, dan setiap harimu diisi hal kecil yang bikin tersenyum.</p>
+      <p>semoga nasimu selalu hangat, jalan yang kamu lalui selalu lancar tanpa macet, semoga di setiap terik kamu tetap merasa teduh, semoga kamu tidak pernah merasa kekurangan dalam hal apapun, selalu di kelilingi orang orang baik dan rezeki mu terus mengalir dengan lancar, semoga malam malam mu tenang tanpa sulit tidur dan setiap kali kamu merasa bingung selalu ada tangan yang membantu, semoga setiap doa dan niat baikmu di mudahkan jalannya.
+terimakasih sudah menjadi orang baik</p>
     </div>
   </section>
 
@@ -114,12 +144,21 @@
   <div class="dots" id="dots"></div>
   <button id="next" aria-label="Berikutnya">›</button>
 </div>
+<input type="file" accept="image/*" id="file" hidden>
 
 <script>
 /* ====== PENGATURAN: ubah di sini ====== */
 const NAMA = "Noverita Pascalia Rahma";
-const BULAN = 12;
-const TANGGAL = 25;
+const BULAN = 11;
+const TANGGAL = 30;
+/* Foto: isi src dengan alamat/data gambar. Kosong = placeholder + tombol tambah foto */
+const FOTO = [
+  {src:"satu.jpeg", cap:"momen favorit"},
+  {src:"dua.jpg", cap:"tawa bareng"},
+  {src:"tiga.jpg", cap:"hari yang indah"},
+  {src:"empat.jpg", cap:"cantik"},
+  {src:"lima.jpg", cap:"imut"}
+];
 /* ====================================== */
 document.getElementById("nama").textContent = NAMA;
 
@@ -158,22 +197,76 @@ function endDrag(){
 addEventListener("pointerup",endDrag); addEventListener("pointercancel",endDrag);
 go(0);
 
-/* ---------- Hitung mundur ---------- */
-const d_=document.getElementById("d"),h_=document.getElementById("h"),m_=document.getElementById("m"),s_=document.getElementById("s");
+/* ---------- Sisa waktu hari ini (menuju 00:00) ---------- */
+const h_=document.getElementById("h"), m_=document.getElementById("m"), s_=document.getElementById("s");
+const judul=document.getElementById("countTitle"), catatan=document.getElementById("catatan");
+const pad=n=>String(n).padStart(2,"0");
 function tick(){
   const now=new Date();
-  if(now.getMonth()===BULAN-1 && now.getDate()===TANGGAL){
-    document.getElementById("countTitle").textContent="Hari ini harinya! 🎉";
-    d_.textContent=h_.textContent=m_.textContent=s_.textContent="0"; return;
+  const akhir=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1); // tengah malam berikutnya
+  let diff=Math.max(0,Math.floor((akhir-now)/1000));
+  h_.textContent=pad(Math.floor(diff/3600)); diff%=3600;
+  m_.textContent=pad(Math.floor(diff/60));
+  s_.textContent=pad(diff%60);
+
+  const hariH = now.getMonth()===BULAN-1 && now.getDate()===TANGGAL;
+  if(hariH){
+    judul.textContent="Hari ini harinya! 🎉";
+    catatan.textContent="Selamat ulang tahun, semoga sisa harimu penuh hal manis 🌸";
+  } else {
+    judul.textContent="Sisa waktu hari ini";
+    catatan.textContent="Semoga di setiap detik yang berkurang, ada satu hal baik yang bertambah 🌸";
   }
-  let t=new Date(now.getFullYear(),BULAN-1,TANGGAL);
-  if(t<now) t=new Date(now.getFullYear()+1,BULAN-1,TANGGAL);
-  let diff=Math.floor((t-now)/1000);
-  d_.textContent=Math.floor(diff/86400); diff%=86400;
-  h_.textContent=Math.floor(diff/3600); diff%=3600;
-  m_.textContent=Math.floor(diff/60); s_.textContent=diff%60;
 }
 tick(); setInterval(tick,1000);
+
+/* ---------- Kelopak jatuh (slide 3) ---------- */
+const pw=document.getElementById("petals");
+for(let i=0;i<14;i++){
+  const p=document.createElement("span");
+  p.style.left=Math.random()*100+"%";
+  p.style.setProperty("--s",(10+Math.random()*12)+"px");
+  p.style.setProperty("--dr",(-40+Math.random()*80)+"px");
+  p.style.animationDuration=(9+Math.random()*8)+"s";
+  p.style.animationDelay=(-Math.random()*12)+"s";
+  pw.appendChild(p);
+}
+
+/* ---------- Galeri foto bertumpuk (baru) ---------- */
+const stack=document.getElementById("stack"), fileIn=document.getElementById("file");
+let depan=0, sibuk=false, sasaran=null;
+const kartu=FOTO.map(f=>{
+  const c=document.createElement("div"); c.className="ph";
+  c.innerHTML='<div class="img"></div><div class="cap serif">'+f.cap+'</div>';
+  const img=c.firstChild;
+  if(f.src){ img.style.backgroundImage="url("+f.src+")"; }
+  else{
+    img.innerHTML='🌷<button type="button">+ tambah foto</button>';
+    img.querySelector("button").onclick=e=>{ e.stopPropagation(); sasaran=img; fileIn.click(); };
+  }
+  c.onclick=()=>{
+    if(Math.abs(dx)>8||sibuk) return;
+    sibuk=true;
+    c.style.transform="translate(130%,-10%) rotate(24deg)"; c.style.opacity="0";
+    setTimeout(()=>{ depan=(depan+1)%kartu.length; susun(); sibuk=false; },450);
+  };
+  stack.appendChild(c); return c;
+});
+fileIn.onchange=()=>{
+  const f=fileIn.files[0];
+  if(f&&sasaran){ sasaran.style.backgroundImage="url("+URL.createObjectURL(f)+")"; sasaran.innerHTML=""; }
+  fileIn.value="";
+};
+function susun(){
+  const n=kartu.length;
+  kartu.forEach((c,i)=>{
+    const p=(i-depan+n)%n, s=p%2?1:-1;
+    c.style.zIndex=n-p;
+    c.style.opacity=p>3?0:1;
+    c.style.transform=p===0?"rotate(-2deg)":"translateY("+(-p*8)+"px) rotate("+(s*p*3)+"deg) scale("+(1-p*.05)+")";
+  });
+}
+susun();
 
 /* ---------- Konfeti pink ---------- */
 const cv=document.getElementById("fx"), ctx=cv.getContext("2d");
